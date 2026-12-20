@@ -4,7 +4,7 @@
 
 ## 4. Готовый инструмент на localhost
 
-Команда и ответ для initialize:
+- initialize: моя команда и ответ
 
 $body = @{
     jsonrpc = "2.0"
@@ -22,7 +22,7 @@ $body = @{
 
 Invoke-RestMethod -Uri "http://127.0.0.1:8000/mcp" -Method Post -ContentType "application/json" -Headers @{Accept = "application/json, text/event-stream"} -Body $body
 
-Команда и ответ для notifications/initialized:
+- notifications/initialized: моя команда и HTTP-статус
 
 $body = @{
     jsonrpc = "2.0"
@@ -31,7 +31,7 @@ $body = @{
 
 Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:8000/mcp" -Method Post -ContentType "application/json" -Headers @{Accept = "application/json, text/event-stream"; "MCP-Protocol-Version" = "2025-11-25"} -Body $body
 
-Команда и ответ для tools/list:
+- tools/list: моя команда и ответ
 
 $body = @{
     jsonrpc = "2.0"
@@ -43,7 +43,7 @@ $body = @{
 $result = Invoke-RestMethod -Uri "http://127.0.0.1:8000/mcp" -Method Post -ContentType "application/json" -Headers @{Accept = "application/json, text/event-stream"; "MCP-Protocol-Version" = "2025-11-25"} -Body $body
 $result.result.tools | ConvertTo-Json -Depth 10
 
-Команда и ответ для tools/call:
+- tools/call: моя команда и ответ
 
 $body = @{
     jsonrpc = "2.0"
@@ -59,6 +59,8 @@ $result = Invoke-RestMethod -Uri "http://127.0.0.1:8000/mcp" -Method Post -Conte
 $result | ConvertTo-Json -Depth 10
 
 На tools/call сервер вернул pong, isError был равен false.
+
+- На что я посмотрел в inputSchema, чтобы выбрать аргументы:
 
 В inputSchema инструмента ping не было обязательных аргументов, поэтому передал пустой объект {}.
 
