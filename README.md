@@ -67,6 +67,7 @@ $result | ConvertTo-Json -Depth 10
 ## 6. Поиск аудитории на localhost
 
 - Вывод тестов:
+
 test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
 test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok
 test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok
